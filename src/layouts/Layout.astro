@@ -1,15 +1,17 @@
 ---
 interface Props {
   title: string;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="application-name" content="Lobstars Ultimate Frisbee" />
